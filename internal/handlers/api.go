@@ -1,8 +1,11 @@
 package handlers
 
 import (
+	"context"
 	"fmt"
 	"net/http"
+	"strconv"
+	"strings"
 
 	"github.com/jsiebens/ionscale/internal/auth"
 	"github.com/jsiebens/ionscale/internal/config"
@@ -63,10 +66,8 @@ func (h *ApiHandlers) ListTailnetDevices(c echo.Context) error {
 
 	response := &ListTailnetResponse{}
 	for _, m := range machines {
-		response.Devices = append(response.Devices, h.machineToApi(&m))
+		response.Devices = append(response.Devices, h.machineToApi(ctx, &m))
 	}
-
-	fmt.Printf("Got %+v\n", response)
 
 	return c.JSON(http.StatusOK, response)
 }
@@ -75,13 +76,55 @@ type ListTailnetResponse struct {
 	Devices []tsclient.Device `json:"devices"`
 }
 
-func (h *ApiHandlers) machineToApi(m *domain.Machine) tsclient.Device {
+func (h *ApiHandlers) machineToApi(ctx context.Context, m *domain.Machine) tsclient.Device {
 	var name = m.Name
 	if m.NameIdx != 0 {
 		name = fmt.Sprintf("%s-%d", m.Name, m.NameIdx)
 	}
 
 	nodeId := fmt.Sprintf("%d", m.ID)
+
+	clientConnectivity := &tsclient.ClientConnectivity{
+		Endpoints:   []string{},
+		DERP:        "",
+		DERPLatency: make(map[string]tsclient.DERPRegion),
+	}
+
+	for _, addr := range m.Endpoints {
+		clientConnectivity.Endpoints = append(clientConnectivity.Endpoints, addr.String())
+	}
+
+	netInfo := m.HostInfo.NetInfo
+	if netInfo != nil {
+		clientConnectivity.MappingVariesByDestIP = netInfo.MappingVariesByDestIP.EqualBool(true)
+
+		clientConnectivity.ClientSupports = tsclient.ClientSupports{
+			HairPinning: netInfo.HairPinning.EqualBool(true),
+			IPV6:        netInfo.WorkingIPv6.EqualBool(true),
+			PCP:         netInfo.PCP.EqualBool(true),
+			PMP:         netInfo.PMP.EqualBool(true),
+			UDP:         netInfo.WorkingUDP.EqualBool(true),
+			UPNP:        netInfo.UPnP.EqualBool(true),
+		}
+
+		derpMap, err := m.Tailnet.GetDERPMap(ctx, domain.GetDefaultDERPMap())
+		if err == nil {
+			if region, found := derpMap.DERPMap.Regions[netInfo.PreferredDERP]; found {
+				clientConnectivity.DERP = region.RegionName
+			}
+
+			for combinedId, latency := range netInfo.DERPLatency {
+				if id, err := strconv.Atoi(strings.SplitN(combinedId, "-", 1)[0]); err != nil {
+					if region, found := derpMap.DERPMap.Regions[id]; found {
+						clientConnectivity.DERPLatency[region.RegionName] = tsclient.DERPRegion{
+							Preferred:           id == netInfo.PreferredDERP,
+							LatencyMilliseconds: latency * 1000,
+						}
+					}
+				}
+			}
+		}
+	}
 
 	return tsclient.Device{
 		Addresses:                 []string{m.IPv4.String(), m.IPv6.String()},
@@ -110,7 +153,6 @@ func (h *ApiHandlers) machineToApi(m *domain.Machine) tsclient.Device {
 		// // The below are only included in listings when querying `all` fields.
 		AdvertisedRoutes:   m.AdvertisedPrefixes(),
 		EnabledRoutes:      m.AllowedPrefixes(),
-		ClientConnectivity: &tsclient.ClientConnectivity{},
-		// ClientConnectivity *ClientConnectivity `json:"clientConnectivity"`
+		ClientConnectivity: clientConnectivity,
 	}
 }
