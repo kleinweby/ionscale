@@ -37,9 +37,9 @@ func listUsersCommand() *cobra.Command {
 			return err
 		}
 
-		tbl := table.New("ID", "USER", "ROLE")
+		tbl := table.New("ID", "USER", "NAME", "ROLE")
 		for _, m := range resp.Msg.Users {
-			tbl.AddRow(m.Id, m.Name, m.Role)
+			tbl.AddRow(m.Id, m.Name, m.DisplayName, m.Role)
 		}
 		tbl.Print()
 

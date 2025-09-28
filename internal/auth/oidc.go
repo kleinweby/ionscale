@@ -88,8 +88,10 @@ func (p *OIDCProvider) Exchange(redirectURI, code string) (*User, error) {
 	domain := strings.Split(email, "@")[1]
 
 	return &User{
-		ID:   sub,
-		Name: email,
+		ID:            sub,
+		Name:          email,
+		DisplayName:   userInfoClaims["display_name"].(string),
+		ProfilePicUrl: userInfoClaims["picture"].(string),
 		Attr: map[string]interface{}{
 			"email":    email,
 			"domain":   domain,

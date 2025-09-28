@@ -32,9 +32,11 @@ func (s *Service) ListUsers(ctx context.Context, req *connect.Request[api.ListUs
 	resp := &api.ListUsersResponse{}
 	for _, u := range users {
 		resp.Users = append(resp.Users, &api.User{
-			Id:   u.ID,
-			Name: u.Name,
-			Role: string(tailnet.IAMPolicy.Get().GetRole(u)),
+			Id:            u.ID,
+			Name:          u.Name,
+			DisplayName:   u.DisplayName,
+			ProfilePicUrl: u.ProfilePicUrl,
+			Role:          string(tailnet.IAMPolicy.Get().GetRole(u)),
 		})
 	}
 

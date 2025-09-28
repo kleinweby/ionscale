@@ -26,6 +26,8 @@ type User struct {
 	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Role          string                 `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	DisplayName   string                 `protobuf:"bytes,4,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	ProfilePicUrl string                 `protobuf:"bytes,5,opt,name=profile_pic_url,json=profilePicUrl,proto3" json:"profile_pic_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -77,6 +79,20 @@ func (x *User) GetName() string {
 func (x *User) GetRole() string {
 	if x != nil {
 		return x.Role
+	}
+	return ""
+}
+
+func (x *User) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *User) GetProfilePicUrl() string {
+	if x != nil {
+		return x.ProfilePicUrl
 	}
 	return ""
 }
@@ -253,11 +269,13 @@ var File_ionscale_v1_users_proto protoreflect.FileDescriptor
 
 const file_ionscale_v1_users_proto_rawDesc = "" +
 	"\n" +
-	"\x17ionscale/v1/users.proto\x12\vionscale.v1\">\n" +
+	"\x17ionscale/v1/users.proto\x12\vionscale.v1\"\x89\x01\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04role\x18\x03 \x01(\tR\x04role\"1\n" +
+	"\x04role\x18\x03 \x01(\tR\x04role\x12!\n" +
+	"\fdisplay_name\x18\x04 \x01(\tR\vdisplayName\x12&\n" +
+	"\x0fprofile_pic_url\x18\x05 \x01(\tR\rprofilePicUrl\"1\n" +
 	"\x10ListUsersRequest\x12\x1d\n" +
 	"\n" +
 	"tailnet_id\x18\x01 \x01(\x04R\ttailnetId\"<\n" +

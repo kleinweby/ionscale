@@ -6,7 +6,9 @@ type Provider interface {
 }
 
 type User struct {
-	ID   string
-	Name string
-	Attr map[string]interface{}
+	ID            string
+	Name          string
+	DisplayName   string
+	ProfilePicUrl string
+	Attr          map[string]interface{}
 }

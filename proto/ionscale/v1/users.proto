@@ -8,6 +8,8 @@ message User {
   uint64 id = 1;
   string name = 2;
   string role = 3;
+  string display_name = 4;
+  string profile_pic_url = 5;
 }
 
 message ListUsersRequest {

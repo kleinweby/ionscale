@@ -180,6 +180,10 @@ func (h *AuthenticationHandlers) Callback(c echo.Context) error {
 		return logError(err)
 	}
 
+	if err := h.repository.UpdateAccountDisplayInfo(ctx, account.ID, user.DisplayName, user.ProfilePicUrl); err != nil {
+		return logError(err)
+	}
+
 	if state.Flow == AuthFlowSSHCheckFlow {
 		sshActionReq, err := h.repository.GetSSHActionRequest(ctx, state.Key)
 		if err != nil || sshActionReq == nil {

@@ -238,22 +238,25 @@ func ToNode(capVer tailcfg.CapabilityVersion, m *domain.Machine, tailnet *domain
 
 func ToUserProfile(u domain.User) tailcfg.UserProfile {
 	profile := tailcfg.UserProfile{
-		ID:          tailcfg.UserID(u.ID),
-		LoginName:   u.Name,
-		DisplayName: u.Name,
+		ID:            tailcfg.UserID(u.ID),
+		LoginName:     u.Name,
+		DisplayName:   u.DisplayName,
+		ProfilePicURL: u.ProfilePicUrl,
 	}
 	return profile
 }
 
 func ToUser(u domain.User) (tailcfg.User, tailcfg.Login) {
 	user := tailcfg.User{
-		ID:          tailcfg.UserID(u.ID),
-		DisplayName: u.Name,
+		ID:            tailcfg.UserID(u.ID),
+		DisplayName:   u.DisplayName,
+		ProfilePicURL: u.ProfilePicUrl,
 	}
 	login := tailcfg.Login{
-		ID:          tailcfg.LoginID(u.ID),
-		LoginName:   u.Name,
-		DisplayName: u.Name,
+		ID:            tailcfg.LoginID(u.ID),
+		LoginName:     u.Name,
+		DisplayName:   u.DisplayName,
+		ProfilePicURL: u.ProfilePicUrl,
 	}
 	return user, login
 }

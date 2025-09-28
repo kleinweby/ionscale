@@ -12,12 +12,15 @@ type AccountRepository interface {
 	GetAccount(ctx context.Context, accountID uint64) (*Account, error)
 	GetOrCreateAccount(ctx context.Context, externalID, loginName string) (*Account, bool, error)
 	SetAccountLastAuthenticated(ctx context.Context, accountID uint64) error
+	UpdateAccountDisplayInfo(ctx context.Context, accountID uint64, displayName string, profilePicUrl string) error
 }
 
 type Account struct {
-	ID         uint64 `gorm:"primary_key"`
-	ExternalID string
-	LoginName  string
+	ID            uint64 `gorm:"primary_key"`
+	ExternalID    string
+	LoginName     string
+	DisplayName   string
+	ProfilePicUrl string
 }
 
 func (r *repository) GetOrCreateAccount(ctx context.Context, externalID, loginName string) (*Account, bool, error) {
@@ -57,6 +60,19 @@ func (r *repository) SetAccountLastAuthenticated(ctx context.Context, accountID 
 		Model(Account{}).
 		Where("id = ?", accountID).
 		Updates(map[string]interface{}{"last_authenticated": &now})
+
+	if tx.Error != nil {
+		return tx.Error
+	}
+
+	return nil
+}
+
+func (r *repository) UpdateAccountDisplayInfo(ctx context.Context, accountID uint64, displayName string, profilePicUrl string) error {
+	tx := r.withContext(ctx).
+		Model(Account{}).
+		Where("id = ?", accountID).
+		Updates(map[string]interface{}{"display_name": &displayName, "profile_pic_url": &profilePicUrl})
 
 	if tx.Error != nil {
 		return tx.Error

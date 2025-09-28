@@ -51,6 +51,8 @@ type UserRepository interface {
 type User struct {
 	ID                uint64 `gorm:"primary_key"`
 	Name              string
+	DisplayName       string
+	ProfilePicUrl     string
 	UserType          UserType
 	LastAuthenticated *time.Time
 	TailnetID         uint64
@@ -66,7 +68,7 @@ func (r *repository) GetOrCreateServiceUser(ctx context.Context, tailnet *Tailne
 	id := util.NextID()
 
 	query := User{Name: tailnet.Name, TailnetID: tailnet.ID, UserType: UserTypeService}
-	attrs := User{ID: id, Name: tailnet.Name, TailnetID: tailnet.ID, UserType: UserTypeService}
+	attrs := User{ID: id, Name: tailnet.Name, DisplayName: tailnet.Name, TailnetID: tailnet.ID, UserType: UserTypeService}
 
 	tx := r.withContext(ctx).Where(query).Attrs(attrs).FirstOrCreate(user)
 
@@ -99,12 +101,20 @@ func (r *repository) GetOrCreateUserWithAccount(ctx context.Context, tailnet *Ta
 	id := util.NextID()
 
 	query := User{AccountID: &account.ID, TailnetID: tailnet.ID}
-	attrs := User{ID: id, Name: account.LoginName, TailnetID: tailnet.ID, AccountID: &account.ID, UserType: UserTypePerson}
+	attrs := User{ID: id, Name: account.LoginName, DisplayName: account.LoginName, TailnetID: tailnet.ID, AccountID: &account.ID, UserType: UserTypePerson}
 
 	tx := r.withContext(ctx).Where(query).Attrs(attrs).FirstOrCreate(user)
 
 	if tx.Error != nil {
 		return nil, false, tx.Error
+	}
+
+	if user.DisplayName != account.DisplayName || user.ProfilePicUrl != account.ProfilePicUrl {
+		tx := r.withContext(ctx).Model(&User{}).Where(User{ID: user.ID}).Updates(map[string]interface{}{"display_name": &account.DisplayName, "profile_pic_url": &account.ProfilePicUrl})
+
+		if tx.Error != nil {
+			return nil, false, tx.Error
+		}
 	}
 
 	return user, user.ID == id, nil
