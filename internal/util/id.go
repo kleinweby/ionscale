@@ -46,7 +46,7 @@ func EnsureIDProvider() {
 
 func createIDProvider() provider {
 	startTime := time.Date(2022, 05, 01, 00, 0, 0, 0, time.UTC)
-	
+
 	sfInstance, err := sonyflake.New(sonyflake.Settings{
 		MachineID: machineID(),
 		StartTime: startTime,
