@@ -5,6 +5,13 @@ import (
 	"crypto/tls"
 	"errors"
 	"fmt"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
 	"github.com/caddyserver/certmagic"
 	"github.com/hashicorp/go-plugin"
 	"github.com/jsiebens/ionscale/internal/auth"
@@ -29,13 +36,7 @@ import (
 	"golang.org/x/net/http2"
 	"golang.org/x/net/http2/h2c"
 	"golang.org/x/sync/errgroup"
-	"net"
-	"net/http"
-	"os"
-	"os/signal"
-	"syscall"
 	"tailscale.com/types/key"
-	"time"
 )
 
 func Start(ctx context.Context, c *config.Config) error {
@@ -192,6 +193,15 @@ func Start(ctx context.Context, c *config.Config) error {
 		webMux.GET("/derp", derpHandlers.Handler)
 		webMux.GET("/derp/latency-check", derpHandlers.LatencyCheck)
 	}
+
+	apiHandlers := handlers.NewApiHandlers(
+		c,
+		authProvider,
+		systemIAMPolicy,
+		repository)
+
+	apiMux := webMux.Group("/api/v2")
+	apiMux.GET("/tailnet/:tailnet/devices", apiHandlers.ListTailnetDevices)
 
 	webL, err := webListener(c)
 	if err != nil {

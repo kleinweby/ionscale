@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+
 	"github.com/bufbuild/connect-go"
 	"github.com/jsiebens/ionscale/pkg/client/ionscale"
 	api "github.com/jsiebens/ionscale/pkg/gen/ionscale/v1"
@@ -50,6 +51,11 @@ func authLoginCommand() *cobra.Command {
 					fmt.Printf("  %s\n", resp.Token)
 					fmt.Println()
 				}
+				fmt.Println()
+				fmt.Println("Your api token:")
+				fmt.Println()
+				fmt.Printf("  %s\n", resp.Token)
+				fmt.Println()
 				return nil
 			}
 
