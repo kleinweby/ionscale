@@ -120,6 +120,15 @@ const (
 	// IonscaleServiceListAuthKeysProcedure is the fully-qualified name of the IonscaleService's
 	// ListAuthKeys RPC.
 	IonscaleServiceListAuthKeysProcedure = "/ionscale.v1.IonscaleService/ListAuthKeys"
+	// IonscaleServiceCreateApiKeyProcedure is the fully-qualified name of the IonscaleService's
+	// CreateApiKey RPC.
+	IonscaleServiceCreateApiKeyProcedure = "/ionscale.v1.IonscaleService/CreateApiKey"
+	// IonscaleServiceDeleteApiKeyProcedure is the fully-qualified name of the IonscaleService's
+	// DeleteApiKey RPC.
+	IonscaleServiceDeleteApiKeyProcedure = "/ionscale.v1.IonscaleService/DeleteApiKey"
+	// IonscaleServiceListApiKeysProcedure is the fully-qualified name of the IonscaleService's
+	// ListApiKeys RPC.
+	IonscaleServiceListApiKeysProcedure = "/ionscale.v1.IonscaleService/ListApiKeys"
 	// IonscaleServiceListUsersProcedure is the fully-qualified name of the IonscaleService's ListUsers
 	// RPC.
 	IonscaleServiceListUsersProcedure = "/ionscale.v1.IonscaleService/ListUsers"
@@ -195,6 +204,9 @@ type IonscaleServiceClient interface {
 	CreateAuthKey(context.Context, *connect_go.Request[v1.CreateAuthKeyRequest]) (*connect_go.Response[v1.CreateAuthKeyResponse], error)
 	DeleteAuthKey(context.Context, *connect_go.Request[v1.DeleteAuthKeyRequest]) (*connect_go.Response[v1.DeleteAuthKeyResponse], error)
 	ListAuthKeys(context.Context, *connect_go.Request[v1.ListAuthKeysRequest]) (*connect_go.Response[v1.ListAuthKeysResponse], error)
+	CreateApiKey(context.Context, *connect_go.Request[v1.CreateApiKeyRequest]) (*connect_go.Response[v1.CreateApiKeyResponse], error)
+	DeleteApiKey(context.Context, *connect_go.Request[v1.DeleteApiKeyRequest]) (*connect_go.Response[v1.DeleteApiKeyResponse], error)
+	ListApiKeys(context.Context, *connect_go.Request[v1.ListApiKeysRequest]) (*connect_go.Response[v1.ListApiKeysResponse], error)
 	ListUsers(context.Context, *connect_go.Request[v1.ListUsersRequest]) (*connect_go.Response[v1.ListUsersResponse], error)
 	DeleteUser(context.Context, *connect_go.Request[v1.DeleteUserRequest]) (*connect_go.Response[v1.DeleteUserResponse], error)
 	GetMachine(context.Context, *connect_go.Request[v1.GetMachineRequest]) (*connect_go.Response[v1.GetMachineResponse], error)
@@ -366,6 +378,21 @@ func NewIonscaleServiceClient(httpClient connect_go.HTTPClient, baseURL string, 
 			baseURL+IonscaleServiceListAuthKeysProcedure,
 			opts...,
 		),
+		createApiKey: connect_go.NewClient[v1.CreateApiKeyRequest, v1.CreateApiKeyResponse](
+			httpClient,
+			baseURL+IonscaleServiceCreateApiKeyProcedure,
+			opts...,
+		),
+		deleteApiKey: connect_go.NewClient[v1.DeleteApiKeyRequest, v1.DeleteApiKeyResponse](
+			httpClient,
+			baseURL+IonscaleServiceDeleteApiKeyProcedure,
+			opts...,
+		),
+		listApiKeys: connect_go.NewClient[v1.ListApiKeysRequest, v1.ListApiKeysResponse](
+			httpClient,
+			baseURL+IonscaleServiceListApiKeysProcedure,
+			opts...,
+		),
 		listUsers: connect_go.NewClient[v1.ListUsersRequest, v1.ListUsersResponse](
 			httpClient,
 			baseURL+IonscaleServiceListUsersProcedure,
@@ -470,6 +497,9 @@ type ionscaleServiceClient struct {
 	createAuthKey               *connect_go.Client[v1.CreateAuthKeyRequest, v1.CreateAuthKeyResponse]
 	deleteAuthKey               *connect_go.Client[v1.DeleteAuthKeyRequest, v1.DeleteAuthKeyResponse]
 	listAuthKeys                *connect_go.Client[v1.ListAuthKeysRequest, v1.ListAuthKeysResponse]
+	createApiKey                *connect_go.Client[v1.CreateApiKeyRequest, v1.CreateApiKeyResponse]
+	deleteApiKey                *connect_go.Client[v1.DeleteApiKeyRequest, v1.DeleteApiKeyResponse]
+	listApiKeys                 *connect_go.Client[v1.ListApiKeysRequest, v1.ListApiKeysResponse]
 	listUsers                   *connect_go.Client[v1.ListUsersRequest, v1.ListUsersResponse]
 	deleteUser                  *connect_go.Client[v1.DeleteUserRequest, v1.DeleteUserResponse]
 	getMachine                  *connect_go.Client[v1.GetMachineRequest, v1.GetMachineResponse]
@@ -631,6 +661,21 @@ func (c *ionscaleServiceClient) ListAuthKeys(ctx context.Context, req *connect_g
 	return c.listAuthKeys.CallUnary(ctx, req)
 }
 
+// CreateApiKey calls ionscale.v1.IonscaleService.CreateApiKey.
+func (c *ionscaleServiceClient) CreateApiKey(ctx context.Context, req *connect_go.Request[v1.CreateApiKeyRequest]) (*connect_go.Response[v1.CreateApiKeyResponse], error) {
+	return c.createApiKey.CallUnary(ctx, req)
+}
+
+// DeleteApiKey calls ionscale.v1.IonscaleService.DeleteApiKey.
+func (c *ionscaleServiceClient) DeleteApiKey(ctx context.Context, req *connect_go.Request[v1.DeleteApiKeyRequest]) (*connect_go.Response[v1.DeleteApiKeyResponse], error) {
+	return c.deleteApiKey.CallUnary(ctx, req)
+}
+
+// ListApiKeys calls ionscale.v1.IonscaleService.ListApiKeys.
+func (c *ionscaleServiceClient) ListApiKeys(ctx context.Context, req *connect_go.Request[v1.ListApiKeysRequest]) (*connect_go.Response[v1.ListApiKeysResponse], error) {
+	return c.listApiKeys.CallUnary(ctx, req)
+}
+
 // ListUsers calls ionscale.v1.IonscaleService.ListUsers.
 func (c *ionscaleServiceClient) ListUsers(ctx context.Context, req *connect_go.Request[v1.ListUsersRequest]) (*connect_go.Response[v1.ListUsersResponse], error) {
 	return c.listUsers.CallUnary(ctx, req)
@@ -732,6 +777,9 @@ type IonscaleServiceHandler interface {
 	CreateAuthKey(context.Context, *connect_go.Request[v1.CreateAuthKeyRequest]) (*connect_go.Response[v1.CreateAuthKeyResponse], error)
 	DeleteAuthKey(context.Context, *connect_go.Request[v1.DeleteAuthKeyRequest]) (*connect_go.Response[v1.DeleteAuthKeyResponse], error)
 	ListAuthKeys(context.Context, *connect_go.Request[v1.ListAuthKeysRequest]) (*connect_go.Response[v1.ListAuthKeysResponse], error)
+	CreateApiKey(context.Context, *connect_go.Request[v1.CreateApiKeyRequest]) (*connect_go.Response[v1.CreateApiKeyResponse], error)
+	DeleteApiKey(context.Context, *connect_go.Request[v1.DeleteApiKeyRequest]) (*connect_go.Response[v1.DeleteApiKeyResponse], error)
+	ListApiKeys(context.Context, *connect_go.Request[v1.ListApiKeysRequest]) (*connect_go.Response[v1.ListApiKeysResponse], error)
 	ListUsers(context.Context, *connect_go.Request[v1.ListUsersRequest]) (*connect_go.Response[v1.ListUsersResponse], error)
 	DeleteUser(context.Context, *connect_go.Request[v1.DeleteUserRequest]) (*connect_go.Response[v1.DeleteUserResponse], error)
 	GetMachine(context.Context, *connect_go.Request[v1.GetMachineRequest]) (*connect_go.Response[v1.GetMachineResponse], error)
@@ -899,6 +947,21 @@ func NewIonscaleServiceHandler(svc IonscaleServiceHandler, opts ...connect_go.Ha
 		svc.ListAuthKeys,
 		opts...,
 	)
+	ionscaleServiceCreateApiKeyHandler := connect_go.NewUnaryHandler(
+		IonscaleServiceCreateApiKeyProcedure,
+		svc.CreateApiKey,
+		opts...,
+	)
+	ionscaleServiceDeleteApiKeyHandler := connect_go.NewUnaryHandler(
+		IonscaleServiceDeleteApiKeyProcedure,
+		svc.DeleteApiKey,
+		opts...,
+	)
+	ionscaleServiceListApiKeysHandler := connect_go.NewUnaryHandler(
+		IonscaleServiceListApiKeysProcedure,
+		svc.ListApiKeys,
+		opts...,
+	)
 	ionscaleServiceListUsersHandler := connect_go.NewUnaryHandler(
 		IonscaleServiceListUsersProcedure,
 		svc.ListUsers,
@@ -1029,6 +1092,12 @@ func NewIonscaleServiceHandler(svc IonscaleServiceHandler, opts ...connect_go.Ha
 			ionscaleServiceDeleteAuthKeyHandler.ServeHTTP(w, r)
 		case IonscaleServiceListAuthKeysProcedure:
 			ionscaleServiceListAuthKeysHandler.ServeHTTP(w, r)
+		case IonscaleServiceCreateApiKeyProcedure:
+			ionscaleServiceCreateApiKeyHandler.ServeHTTP(w, r)
+		case IonscaleServiceDeleteApiKeyProcedure:
+			ionscaleServiceDeleteApiKeyHandler.ServeHTTP(w, r)
+		case IonscaleServiceListApiKeysProcedure:
+			ionscaleServiceListApiKeysHandler.ServeHTTP(w, r)
 		case IonscaleServiceListUsersProcedure:
 			ionscaleServiceListUsersHandler.ServeHTTP(w, r)
 		case IonscaleServiceDeleteUserProcedure:
@@ -1180,6 +1249,18 @@ func (UnimplementedIonscaleServiceHandler) DeleteAuthKey(context.Context, *conne
 
 func (UnimplementedIonscaleServiceHandler) ListAuthKeys(context.Context, *connect_go.Request[v1.ListAuthKeysRequest]) (*connect_go.Response[v1.ListAuthKeysResponse], error) {
 	return nil, connect_go.NewError(connect_go.CodeUnimplemented, errors.New("ionscale.v1.IonscaleService.ListAuthKeys is not implemented"))
+}
+
+func (UnimplementedIonscaleServiceHandler) CreateApiKey(context.Context, *connect_go.Request[v1.CreateApiKeyRequest]) (*connect_go.Response[v1.CreateApiKeyResponse], error) {
+	return nil, connect_go.NewError(connect_go.CodeUnimplemented, errors.New("ionscale.v1.IonscaleService.CreateApiKey is not implemented"))
+}
+
+func (UnimplementedIonscaleServiceHandler) DeleteApiKey(context.Context, *connect_go.Request[v1.DeleteApiKeyRequest]) (*connect_go.Response[v1.DeleteApiKeyResponse], error) {
+	return nil, connect_go.NewError(connect_go.CodeUnimplemented, errors.New("ionscale.v1.IonscaleService.DeleteApiKey is not implemented"))
+}
+
+func (UnimplementedIonscaleServiceHandler) ListApiKeys(context.Context, *connect_go.Request[v1.ListApiKeysRequest]) (*connect_go.Response[v1.ListApiKeysResponse], error) {
+	return nil, connect_go.NewError(connect_go.CodeUnimplemented, errors.New("ionscale.v1.IonscaleService.ListApiKeys is not implemented"))
 }
 
 func (UnimplementedIonscaleServiceHandler) ListUsers(context.Context, *connect_go.Request[v1.ListUsersRequest]) (*connect_go.Response[v1.ListUsersResponse], error) {

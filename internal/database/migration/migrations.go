@@ -24,6 +24,7 @@ func Migrations() []*gormigrate.Migration {
 		m202502150830_use_hostname(),
 		m202509281051_user_display_info(),
 		m202509281131_account_display_info(),
+		m202509301818_api_key_tailscale(),
 	}
 	return migrations
 }

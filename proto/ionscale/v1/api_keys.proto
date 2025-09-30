@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package ionscale.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "ionscale/v1/ref.proto";
+
+option go_package = "github.com/jsiebens/ionscale/pkg/gen/ionscale/v1;ionscalev1";
+
+message CreateApiKeyRequest {
+  uint64 tailnet_id = 1;
+  optional google.protobuf.Duration expiry = 2;
+  bool allow_tailscale_api = 3;
+  bool allow_service_api = 4;
+  bool readonly = 5;
+}
+
+message CreateApiKeyResponse {
+  ApiKey api_key = 1;
+  string token = 2;
+}
+
+message DeleteApiKeyRequest {
+  uint64 api_key_id = 1;
+}
+
+message DeleteApiKeyResponse {}
+
+message ListApiKeysRequest {
+  uint64 tailnet_id = 1;
+}
+
+message ListApiKeysResponse {
+  repeated ApiKey api_keys = 1;
+}
+
+message ApiKey {
+  uint64 id = 1;
+  string key = 2;
+
+  google.protobuf.Timestamp created_at = 3;
+  optional google.protobuf.Timestamp expires_at = 4;
+
+  Ref user = 5;
+  Ref tailnet = 6;
+
+  bool allow_tailscale_api = 7;
+  bool allow_service_api = 8;
+  bool readonly = 9;
+}

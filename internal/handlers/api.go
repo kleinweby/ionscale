@@ -10,6 +10,7 @@ import (
 	"github.com/jsiebens/ionscale/internal/auth"
 	"github.com/jsiebens/ionscale/internal/config"
 	"github.com/jsiebens/ionscale/internal/domain"
+	"github.com/jsiebens/ionscale/internal/key"
 	"github.com/labstack/echo/v4"
 
 	tsclient "tailscale.com/client/tailscale/v2"
@@ -37,32 +38,38 @@ type ApiHandlers struct {
 }
 
 func (h *ApiHandlers) ListTailnetDevices(c echo.Context) error {
+	principal := c.Get("principal").(*domain.Principal)
 	ctx := c.Request().Context()
 	name := c.Param("tailnet")
 
-	tailnet, err := h.repository.GetTailnetByName(ctx, name)
-	if err != nil {
-		fmt.Printf("error %+v\n", err)
-		return fmt.Errorf("error!")
+	var tailnet *domain.Tailnet
+
+	if name == "-" {
+		tailnet = &principal.User.Tailnet
+	} else {
+		t, err := h.repository.GetTailnetByName(ctx, name)
+		if err != nil {
+			return fmt.Errorf("error!")
+		}
+		tailnet = t
 	}
 
 	if tailnet == nil {
-		fmt.Printf("unknown tailnet %s\n", name)
-		return fmt.Errorf("unknown tailnet")
+		return c.JSON(http.StatusNotFound, map[string]string{
+			"message": "Unknown tailnet.",
+		})
+	}
+
+	if !principal.IsTailnetAdmin(tailnet.ID) {
+		return c.JSON(http.StatusForbidden, map[string]string{
+			"message": "Access to tailnet is forbidden.",
+		})
 	}
 
 	machines, err := h.repository.ListMachineByTailnet(ctx, tailnet.ID)
 	if err != nil {
-		fmt.Printf("error %+v\n", err)
 		return fmt.Errorf("error!")
 	}
-
-	// var input AuthInput
-	// if err := c.Bind(&input); err != nil {
-	// 	return logError(err)
-	// }
-	//
-	fmt.Println("getting call")
 
 	response := &ListTailnetResponse{}
 	for _, m := range machines {
@@ -155,4 +162,25 @@ func (h *ApiHandlers) machineToApi(ctx context.Context, m *domain.Machine) tscli
 		EnabledRoutes:      m.AllowedPrefixes(),
 		ClientConnectivity: clientConnectivity,
 	}
+}
+
+func ExchangeToken(ctx context.Context, systemAdminKey *key.ServerPrivate, repository domain.Repository, value string) *domain.Principal {
+	if len(value) == 0 {
+		return nil
+	}
+
+	apiKey, err := repository.LoadApiKey(ctx, value)
+	if err != nil || apiKey == nil {
+		return nil
+	}
+
+	if apiKey.AllowTailscaleApi == false {
+		return nil
+	}
+
+	user := apiKey.User
+	tailnet := apiKey.Tailnet
+	role := tailnet.IAMPolicy.Get().GetRole(user)
+
+	return &domain.Principal{User: &apiKey.User, SystemRole: domain.SystemRoleNone, UserRole: role}
 }

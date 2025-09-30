@@ -30,12 +30,20 @@ func CreateApiKey(tailnet *Tailnet, user *User, expiresAt *time.Time) (string, *
 
 		TailnetID: tailnet.ID,
 		UserID:    user.ID,
+
+		AllowTailscaleApi: false,
+		AllowServiceApi:   false,
+		Readonly:          false,
 	}
 }
 
 type ApiKeyRepository interface {
 	SaveApiKey(ctx context.Context, key *ApiKey) error
+	GetApiKey(ctx context.Context, id uint64) (*ApiKey, error)
 	LoadApiKey(ctx context.Context, key string) (*ApiKey, error)
+	ListApiKeys(ctx context.Context, tailnetID uint64) ([]ApiKey, error)
+	ListApiKeysByTailnetAndUser(ctx context.Context, tailnetID, userID uint64) ([]ApiKey, error)
+	DeleteApiKey(ctx context.Context, id uint64) (bool, error)
 	DeleteApiKeysByTailnet(ctx context.Context, tailnetID uint64) error
 	DeleteApiKeysByUser(ctx context.Context, userID uint64) error
 }
@@ -53,6 +61,10 @@ type ApiKey struct {
 
 	UserID uint64
 	User   User
+
+	AllowTailscaleApi bool
+	AllowServiceApi   bool
+	Readonly          bool
 }
 
 func (r *repository) SaveApiKey(ctx context.Context, key *ApiKey) error {
@@ -63,6 +75,24 @@ func (r *repository) SaveApiKey(ctx context.Context, key *ApiKey) error {
 	}
 
 	return nil
+}
+
+func (r *repository) GetApiKey(ctx context.Context, apiKeyId uint64) (*ApiKey, error) {
+	var t ApiKey
+	tx := r.withContext(ctx).
+		Preload("User").
+		Preload("Tailnet").
+		Take(&t, "id = ?", apiKeyId)
+
+	if errors.Is(tx.Error, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+
+	if tx.Error != nil {
+		return nil, tx.Error
+	}
+
+	return &t, nil
 }
 
 func (r *repository) LoadApiKey(ctx context.Context, key string) (*ApiKey, error) {
@@ -91,6 +121,37 @@ func (r *repository) LoadApiKey(ctx context.Context, key string) (*ApiKey, error
 	}
 
 	return &m, nil
+}
+
+func (r *repository) ListApiKeys(ctx context.Context, tailnetID uint64) ([]ApiKey, error) {
+	var apiKeys = []ApiKey{}
+	tx := (r.withContext(ctx).
+		Preload("User").
+		Preload("Tailnet")).
+		Where("tailnet_id = ?", tailnetID).
+		Find(&apiKeys)
+	if tx.Error != nil {
+		return nil, tx.Error
+	}
+	return apiKeys, nil
+}
+
+func (r *repository) ListApiKeysByTailnetAndUser(ctx context.Context, tailnetID, userID uint64) ([]ApiKey, error) {
+	var apiKeys = []ApiKey{}
+	tx := (r.withContext(ctx).
+		Preload("User").
+		Preload("Tailnet")).
+		Where("tailnet_id = ? and user_id = ?", tailnetID, userID).
+		Find(&apiKeys)
+	if tx.Error != nil {
+		return nil, tx.Error
+	}
+	return apiKeys, nil
+}
+
+func (r *repository) DeleteApiKey(ctx context.Context, id uint64) (bool, error) {
+	tx := r.withContext(ctx).Delete(&ApiKey{}, id)
+	return tx.RowsAffected == 1, tx.Error
 }
 
 func (r *repository) DeleteApiKeysByTailnet(ctx context.Context, tailnetID uint64) error {

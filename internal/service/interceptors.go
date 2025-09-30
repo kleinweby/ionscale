@@ -62,6 +62,10 @@ func exchangeToken(ctx context.Context, systemAdminKey *key.ServerPrivate, repos
 
 	apiKey, err := repository.LoadApiKey(ctx, value)
 	if err == nil && apiKey != nil {
+		if apiKey.AllowServiceApi == false || apiKey.Readonly == true {
+			return nil
+		}
+
 		user := apiKey.User
 		tailnet := apiKey.Tailnet
 		role := tailnet.IAMPolicy.Get().GetRole(user)

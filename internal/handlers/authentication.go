@@ -372,6 +372,7 @@ func (h *AuthenticationHandlers) endCliAuthenticationFlow(c echo.Context, form E
 
 	expiresAt := time.Now().Add(24 * time.Hour)
 	token, apiKey := domain.CreateApiKey(tailnet, user, &expiresAt)
+	apiKey.AllowServiceApi = true
 	req.Token = token
 	req.TailnetID = &tailnet.ID
 

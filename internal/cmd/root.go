@@ -17,6 +17,7 @@ func Command() *cobra.Command {
 	rootCmd.AddCommand(userCommands())
 	rootCmd.AddCommand(systemCommand())
 	rootCmd.AddCommand(recorderCommand())
+	rootCmd.AddCommand(apikeysCommand())
 
 	return rootCmd
 }

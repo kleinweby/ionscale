@@ -24,7 +24,7 @@ var File_ionscale_v1_ionscale_proto protoreflect.FileDescriptor
 
 const file_ionscale_v1_ionscale_proto_rawDesc = "" +
 	"\n" +
-	"\x1aionscale/v1/ionscale.proto\x12\vionscale.v1\x1a\x15ionscale/v1/acl.proto\x1a\x16ionscale/v1/auth.proto\x1a\x1bionscale/v1/auth_keys.proto\x1a\x16ionscale/v1/derp.proto\x1a\x15ionscale/v1/dns.proto\x1a\x15ionscale/v1/iam.proto\x1a\x1aionscale/v1/machines.proto\x1a\x18ionscale/v1/routes.proto\x1a\x1aionscale/v1/tailnets.proto\x1a\x17ionscale/v1/users.proto\x1a\x19ionscale/v1/version.proto2\xbf\x1f\n" +
+	"\x1aionscale/v1/ionscale.proto\x12\vionscale.v1\x1a\x15ionscale/v1/acl.proto\x1a\x1aionscale/v1/api_keys.proto\x1a\x16ionscale/v1/auth.proto\x1a\x1bionscale/v1/auth_keys.proto\x1a\x16ionscale/v1/derp.proto\x1a\x15ionscale/v1/dns.proto\x1a\x15ionscale/v1/iam.proto\x1a\x1aionscale/v1/machines.proto\x1a\x18ionscale/v1/routes.proto\x1a\x1aionscale/v1/tailnets.proto\x1a\x17ionscale/v1/users.proto\x1a\x19ionscale/v1/version.proto2\xc1!\n" +
 	"\x0fIonscaleService\x12O\n" +
 	"\n" +
 	"GetVersion\x12\x1e.ionscale.v1.GetVersionRequest\x1a\x1f.ionscale.v1.GetVersionResponse\"\x00\x12W\n" +
@@ -60,7 +60,10 @@ const file_ionscale_v1_ionscale_proto_rawDesc = "" +
 	"GetAuthKey\x12\x1e.ionscale.v1.GetAuthKeyRequest\x1a\x1f.ionscale.v1.GetAuthKeyResponse\"\x00\x12X\n" +
 	"\rCreateAuthKey\x12!.ionscale.v1.CreateAuthKeyRequest\x1a\".ionscale.v1.CreateAuthKeyResponse\"\x00\x12X\n" +
 	"\rDeleteAuthKey\x12!.ionscale.v1.DeleteAuthKeyRequest\x1a\".ionscale.v1.DeleteAuthKeyResponse\"\x00\x12U\n" +
-	"\fListAuthKeys\x12 .ionscale.v1.ListAuthKeysRequest\x1a!.ionscale.v1.ListAuthKeysResponse\"\x00\x12L\n" +
+	"\fListAuthKeys\x12 .ionscale.v1.ListAuthKeysRequest\x1a!.ionscale.v1.ListAuthKeysResponse\"\x00\x12U\n" +
+	"\fCreateApiKey\x12 .ionscale.v1.CreateApiKeyRequest\x1a!.ionscale.v1.CreateApiKeyResponse\"\x00\x12U\n" +
+	"\fDeleteApiKey\x12 .ionscale.v1.DeleteApiKeyRequest\x1a!.ionscale.v1.DeleteApiKeyResponse\"\x00\x12R\n" +
+	"\vListApiKeys\x12\x1f.ionscale.v1.ListApiKeysRequest\x1a .ionscale.v1.ListApiKeysResponse\"\x00\x12L\n" +
 	"\tListUsers\x12\x1d.ionscale.v1.ListUsersRequest\x1a\x1e.ionscale.v1.ListUsersResponse\"\x00\x12O\n" +
 	"\n" +
 	"DeleteUser\x12\x1e.ionscale.v1.DeleteUserRequest\x1a\x1f.ionscale.v1.DeleteUserResponse\"\x00\x12O\n" +
@@ -108,63 +111,69 @@ var file_ionscale_v1_ionscale_proto_goTypes = []any{
 	(*CreateAuthKeyRequest)(nil),                // 26: ionscale.v1.CreateAuthKeyRequest
 	(*DeleteAuthKeyRequest)(nil),                // 27: ionscale.v1.DeleteAuthKeyRequest
 	(*ListAuthKeysRequest)(nil),                 // 28: ionscale.v1.ListAuthKeysRequest
-	(*ListUsersRequest)(nil),                    // 29: ionscale.v1.ListUsersRequest
-	(*DeleteUserRequest)(nil),                   // 30: ionscale.v1.DeleteUserRequest
-	(*GetMachineRequest)(nil),                   // 31: ionscale.v1.GetMachineRequest
-	(*ListMachinesRequest)(nil),                 // 32: ionscale.v1.ListMachinesRequest
-	(*SetMachineNameRequest)(nil),               // 33: ionscale.v1.SetMachineNameRequest
-	(*AuthorizeMachineRequest)(nil),             // 34: ionscale.v1.AuthorizeMachineRequest
-	(*ExpireMachineRequest)(nil),                // 35: ionscale.v1.ExpireMachineRequest
-	(*DeleteMachineRequest)(nil),                // 36: ionscale.v1.DeleteMachineRequest
-	(*SetMachineKeyExpiryRequest)(nil),          // 37: ionscale.v1.SetMachineKeyExpiryRequest
-	(*GetMachineRoutesRequest)(nil),             // 38: ionscale.v1.GetMachineRoutesRequest
-	(*EnableMachineRoutesRequest)(nil),          // 39: ionscale.v1.EnableMachineRoutesRequest
-	(*DisableMachineRoutesRequest)(nil),         // 40: ionscale.v1.DisableMachineRoutesRequest
-	(*EnableExitNodeRequest)(nil),               // 41: ionscale.v1.EnableExitNodeRequest
-	(*DisableExitNodeRequest)(nil),              // 42: ionscale.v1.DisableExitNodeRequest
-	(*GetVersionResponse)(nil),                  // 43: ionscale.v1.GetVersionResponse
-	(*AuthenticateResponse)(nil),                // 44: ionscale.v1.AuthenticateResponse
-	(*GetDefaultDERPMapResponse)(nil),           // 45: ionscale.v1.GetDefaultDERPMapResponse
-	(*CreateTailnetResponse)(nil),               // 46: ionscale.v1.CreateTailnetResponse
-	(*UpdateTailnetResponse)(nil),               // 47: ionscale.v1.UpdateTailnetResponse
-	(*GetTailnetResponse)(nil),                  // 48: ionscale.v1.GetTailnetResponse
-	(*ListTailnetsResponse)(nil),                // 49: ionscale.v1.ListTailnetsResponse
-	(*DeleteTailnetResponse)(nil),               // 50: ionscale.v1.DeleteTailnetResponse
-	(*GetDERPMapResponse)(nil),                  // 51: ionscale.v1.GetDERPMapResponse
-	(*SetDERPMapResponse)(nil),                  // 52: ionscale.v1.SetDERPMapResponse
-	(*ResetDERPMapResponse)(nil),                // 53: ionscale.v1.ResetDERPMapResponse
-	(*EnableFileSharingResponse)(nil),           // 54: ionscale.v1.EnableFileSharingResponse
-	(*DisableFileSharingResponse)(nil),          // 55: ionscale.v1.DisableFileSharingResponse
-	(*EnableServiceCollectionResponse)(nil),     // 56: ionscale.v1.EnableServiceCollectionResponse
-	(*DisableServiceCollectionResponse)(nil),    // 57: ionscale.v1.DisableServiceCollectionResponse
-	(*EnableSSHResponse)(nil),                   // 58: ionscale.v1.EnableSSHResponse
-	(*DisableSSHResponse)(nil),                  // 59: ionscale.v1.DisableSSHResponse
-	(*EnableMachineAuthorizationResponse)(nil),  // 60: ionscale.v1.EnableMachineAuthorizationResponse
-	(*DisableMachineAuthorizationResponse)(nil), // 61: ionscale.v1.DisableMachineAuthorizationResponse
-	(*GetDNSConfigResponse)(nil),                // 62: ionscale.v1.GetDNSConfigResponse
-	(*SetDNSConfigResponse)(nil),                // 63: ionscale.v1.SetDNSConfigResponse
-	(*GetIAMPolicyResponse)(nil),                // 64: ionscale.v1.GetIAMPolicyResponse
-	(*SetIAMPolicyResponse)(nil),                // 65: ionscale.v1.SetIAMPolicyResponse
-	(*GetACLPolicyResponse)(nil),                // 66: ionscale.v1.GetACLPolicyResponse
-	(*SetACLPolicyResponse)(nil),                // 67: ionscale.v1.SetACLPolicyResponse
-	(*GetAuthKeyResponse)(nil),                  // 68: ionscale.v1.GetAuthKeyResponse
-	(*CreateAuthKeyResponse)(nil),               // 69: ionscale.v1.CreateAuthKeyResponse
-	(*DeleteAuthKeyResponse)(nil),               // 70: ionscale.v1.DeleteAuthKeyResponse
-	(*ListAuthKeysResponse)(nil),                // 71: ionscale.v1.ListAuthKeysResponse
-	(*ListUsersResponse)(nil),                   // 72: ionscale.v1.ListUsersResponse
-	(*DeleteUserResponse)(nil),                  // 73: ionscale.v1.DeleteUserResponse
-	(*GetMachineResponse)(nil),                  // 74: ionscale.v1.GetMachineResponse
-	(*ListMachinesResponse)(nil),                // 75: ionscale.v1.ListMachinesResponse
-	(*SetMachineNameResponse)(nil),              // 76: ionscale.v1.SetMachineNameResponse
-	(*AuthorizeMachineResponse)(nil),            // 77: ionscale.v1.AuthorizeMachineResponse
-	(*ExpireMachineResponse)(nil),               // 78: ionscale.v1.ExpireMachineResponse
-	(*DeleteMachineResponse)(nil),               // 79: ionscale.v1.DeleteMachineResponse
-	(*SetMachineKeyExpiryResponse)(nil),         // 80: ionscale.v1.SetMachineKeyExpiryResponse
-	(*GetMachineRoutesResponse)(nil),            // 81: ionscale.v1.GetMachineRoutesResponse
-	(*EnableMachineRoutesResponse)(nil),         // 82: ionscale.v1.EnableMachineRoutesResponse
-	(*DisableMachineRoutesResponse)(nil),        // 83: ionscale.v1.DisableMachineRoutesResponse
-	(*EnableExitNodeResponse)(nil),              // 84: ionscale.v1.EnableExitNodeResponse
-	(*DisableExitNodeResponse)(nil),             // 85: ionscale.v1.DisableExitNodeResponse
+	(*CreateApiKeyRequest)(nil),                 // 29: ionscale.v1.CreateApiKeyRequest
+	(*DeleteApiKeyRequest)(nil),                 // 30: ionscale.v1.DeleteApiKeyRequest
+	(*ListApiKeysRequest)(nil),                  // 31: ionscale.v1.ListApiKeysRequest
+	(*ListUsersRequest)(nil),                    // 32: ionscale.v1.ListUsersRequest
+	(*DeleteUserRequest)(nil),                   // 33: ionscale.v1.DeleteUserRequest
+	(*GetMachineRequest)(nil),                   // 34: ionscale.v1.GetMachineRequest
+	(*ListMachinesRequest)(nil),                 // 35: ionscale.v1.ListMachinesRequest
+	(*SetMachineNameRequest)(nil),               // 36: ionscale.v1.SetMachineNameRequest
+	(*AuthorizeMachineRequest)(nil),             // 37: ionscale.v1.AuthorizeMachineRequest
+	(*ExpireMachineRequest)(nil),                // 38: ionscale.v1.ExpireMachineRequest
+	(*DeleteMachineRequest)(nil),                // 39: ionscale.v1.DeleteMachineRequest
+	(*SetMachineKeyExpiryRequest)(nil),          // 40: ionscale.v1.SetMachineKeyExpiryRequest
+	(*GetMachineRoutesRequest)(nil),             // 41: ionscale.v1.GetMachineRoutesRequest
+	(*EnableMachineRoutesRequest)(nil),          // 42: ionscale.v1.EnableMachineRoutesRequest
+	(*DisableMachineRoutesRequest)(nil),         // 43: ionscale.v1.DisableMachineRoutesRequest
+	(*EnableExitNodeRequest)(nil),               // 44: ionscale.v1.EnableExitNodeRequest
+	(*DisableExitNodeRequest)(nil),              // 45: ionscale.v1.DisableExitNodeRequest
+	(*GetVersionResponse)(nil),                  // 46: ionscale.v1.GetVersionResponse
+	(*AuthenticateResponse)(nil),                // 47: ionscale.v1.AuthenticateResponse
+	(*GetDefaultDERPMapResponse)(nil),           // 48: ionscale.v1.GetDefaultDERPMapResponse
+	(*CreateTailnetResponse)(nil),               // 49: ionscale.v1.CreateTailnetResponse
+	(*UpdateTailnetResponse)(nil),               // 50: ionscale.v1.UpdateTailnetResponse
+	(*GetTailnetResponse)(nil),                  // 51: ionscale.v1.GetTailnetResponse
+	(*ListTailnetsResponse)(nil),                // 52: ionscale.v1.ListTailnetsResponse
+	(*DeleteTailnetResponse)(nil),               // 53: ionscale.v1.DeleteTailnetResponse
+	(*GetDERPMapResponse)(nil),                  // 54: ionscale.v1.GetDERPMapResponse
+	(*SetDERPMapResponse)(nil),                  // 55: ionscale.v1.SetDERPMapResponse
+	(*ResetDERPMapResponse)(nil),                // 56: ionscale.v1.ResetDERPMapResponse
+	(*EnableFileSharingResponse)(nil),           // 57: ionscale.v1.EnableFileSharingResponse
+	(*DisableFileSharingResponse)(nil),          // 58: ionscale.v1.DisableFileSharingResponse
+	(*EnableServiceCollectionResponse)(nil),     // 59: ionscale.v1.EnableServiceCollectionResponse
+	(*DisableServiceCollectionResponse)(nil),    // 60: ionscale.v1.DisableServiceCollectionResponse
+	(*EnableSSHResponse)(nil),                   // 61: ionscale.v1.EnableSSHResponse
+	(*DisableSSHResponse)(nil),                  // 62: ionscale.v1.DisableSSHResponse
+	(*EnableMachineAuthorizationResponse)(nil),  // 63: ionscale.v1.EnableMachineAuthorizationResponse
+	(*DisableMachineAuthorizationResponse)(nil), // 64: ionscale.v1.DisableMachineAuthorizationResponse
+	(*GetDNSConfigResponse)(nil),                // 65: ionscale.v1.GetDNSConfigResponse
+	(*SetDNSConfigResponse)(nil),                // 66: ionscale.v1.SetDNSConfigResponse
+	(*GetIAMPolicyResponse)(nil),                // 67: ionscale.v1.GetIAMPolicyResponse
+	(*SetIAMPolicyResponse)(nil),                // 68: ionscale.v1.SetIAMPolicyResponse
+	(*GetACLPolicyResponse)(nil),                // 69: ionscale.v1.GetACLPolicyResponse
+	(*SetACLPolicyResponse)(nil),                // 70: ionscale.v1.SetACLPolicyResponse
+	(*GetAuthKeyResponse)(nil),                  // 71: ionscale.v1.GetAuthKeyResponse
+	(*CreateAuthKeyResponse)(nil),               // 72: ionscale.v1.CreateAuthKeyResponse
+	(*DeleteAuthKeyResponse)(nil),               // 73: ionscale.v1.DeleteAuthKeyResponse
+	(*ListAuthKeysResponse)(nil),                // 74: ionscale.v1.ListAuthKeysResponse
+	(*CreateApiKeyResponse)(nil),                // 75: ionscale.v1.CreateApiKeyResponse
+	(*DeleteApiKeyResponse)(nil),                // 76: ionscale.v1.DeleteApiKeyResponse
+	(*ListApiKeysResponse)(nil),                 // 77: ionscale.v1.ListApiKeysResponse
+	(*ListUsersResponse)(nil),                   // 78: ionscale.v1.ListUsersResponse
+	(*DeleteUserResponse)(nil),                  // 79: ionscale.v1.DeleteUserResponse
+	(*GetMachineResponse)(nil),                  // 80: ionscale.v1.GetMachineResponse
+	(*ListMachinesResponse)(nil),                // 81: ionscale.v1.ListMachinesResponse
+	(*SetMachineNameResponse)(nil),              // 82: ionscale.v1.SetMachineNameResponse
+	(*AuthorizeMachineResponse)(nil),            // 83: ionscale.v1.AuthorizeMachineResponse
+	(*ExpireMachineResponse)(nil),               // 84: ionscale.v1.ExpireMachineResponse
+	(*DeleteMachineResponse)(nil),               // 85: ionscale.v1.DeleteMachineResponse
+	(*SetMachineKeyExpiryResponse)(nil),         // 86: ionscale.v1.SetMachineKeyExpiryResponse
+	(*GetMachineRoutesResponse)(nil),            // 87: ionscale.v1.GetMachineRoutesResponse
+	(*EnableMachineRoutesResponse)(nil),         // 88: ionscale.v1.EnableMachineRoutesResponse
+	(*DisableMachineRoutesResponse)(nil),        // 89: ionscale.v1.DisableMachineRoutesResponse
+	(*EnableExitNodeResponse)(nil),              // 90: ionscale.v1.EnableExitNodeResponse
+	(*DisableExitNodeResponse)(nil),             // 91: ionscale.v1.DisableExitNodeResponse
 }
 var file_ionscale_v1_ionscale_proto_depIdxs = []int32{
 	0,  // 0: ionscale.v1.IonscaleService.GetVersion:input_type -> ionscale.v1.GetVersionRequest
@@ -196,65 +205,71 @@ var file_ionscale_v1_ionscale_proto_depIdxs = []int32{
 	26, // 26: ionscale.v1.IonscaleService.CreateAuthKey:input_type -> ionscale.v1.CreateAuthKeyRequest
 	27, // 27: ionscale.v1.IonscaleService.DeleteAuthKey:input_type -> ionscale.v1.DeleteAuthKeyRequest
 	28, // 28: ionscale.v1.IonscaleService.ListAuthKeys:input_type -> ionscale.v1.ListAuthKeysRequest
-	29, // 29: ionscale.v1.IonscaleService.ListUsers:input_type -> ionscale.v1.ListUsersRequest
-	30, // 30: ionscale.v1.IonscaleService.DeleteUser:input_type -> ionscale.v1.DeleteUserRequest
-	31, // 31: ionscale.v1.IonscaleService.GetMachine:input_type -> ionscale.v1.GetMachineRequest
-	32, // 32: ionscale.v1.IonscaleService.ListMachines:input_type -> ionscale.v1.ListMachinesRequest
-	33, // 33: ionscale.v1.IonscaleService.SetMachineName:input_type -> ionscale.v1.SetMachineNameRequest
-	34, // 34: ionscale.v1.IonscaleService.AuthorizeMachine:input_type -> ionscale.v1.AuthorizeMachineRequest
-	35, // 35: ionscale.v1.IonscaleService.ExpireMachine:input_type -> ionscale.v1.ExpireMachineRequest
-	36, // 36: ionscale.v1.IonscaleService.DeleteMachine:input_type -> ionscale.v1.DeleteMachineRequest
-	37, // 37: ionscale.v1.IonscaleService.SetMachineKeyExpiry:input_type -> ionscale.v1.SetMachineKeyExpiryRequest
-	38, // 38: ionscale.v1.IonscaleService.GetMachineRoutes:input_type -> ionscale.v1.GetMachineRoutesRequest
-	39, // 39: ionscale.v1.IonscaleService.EnableMachineRoutes:input_type -> ionscale.v1.EnableMachineRoutesRequest
-	40, // 40: ionscale.v1.IonscaleService.DisableMachineRoutes:input_type -> ionscale.v1.DisableMachineRoutesRequest
-	41, // 41: ionscale.v1.IonscaleService.EnableExitNode:input_type -> ionscale.v1.EnableExitNodeRequest
-	42, // 42: ionscale.v1.IonscaleService.DisableExitNode:input_type -> ionscale.v1.DisableExitNodeRequest
-	43, // 43: ionscale.v1.IonscaleService.GetVersion:output_type -> ionscale.v1.GetVersionResponse
-	44, // 44: ionscale.v1.IonscaleService.Authenticate:output_type -> ionscale.v1.AuthenticateResponse
-	45, // 45: ionscale.v1.IonscaleService.GetDefaultDERPMap:output_type -> ionscale.v1.GetDefaultDERPMapResponse
-	46, // 46: ionscale.v1.IonscaleService.CreateTailnet:output_type -> ionscale.v1.CreateTailnetResponse
-	47, // 47: ionscale.v1.IonscaleService.UpdateTailnet:output_type -> ionscale.v1.UpdateTailnetResponse
-	48, // 48: ionscale.v1.IonscaleService.GetTailnet:output_type -> ionscale.v1.GetTailnetResponse
-	49, // 49: ionscale.v1.IonscaleService.ListTailnets:output_type -> ionscale.v1.ListTailnetsResponse
-	50, // 50: ionscale.v1.IonscaleService.DeleteTailnet:output_type -> ionscale.v1.DeleteTailnetResponse
-	51, // 51: ionscale.v1.IonscaleService.GetDERPMap:output_type -> ionscale.v1.GetDERPMapResponse
-	52, // 52: ionscale.v1.IonscaleService.SetDERPMap:output_type -> ionscale.v1.SetDERPMapResponse
-	53, // 53: ionscale.v1.IonscaleService.ResetDERPMap:output_type -> ionscale.v1.ResetDERPMapResponse
-	54, // 54: ionscale.v1.IonscaleService.EnableFileSharing:output_type -> ionscale.v1.EnableFileSharingResponse
-	55, // 55: ionscale.v1.IonscaleService.DisableFileSharing:output_type -> ionscale.v1.DisableFileSharingResponse
-	56, // 56: ionscale.v1.IonscaleService.EnableServiceCollection:output_type -> ionscale.v1.EnableServiceCollectionResponse
-	57, // 57: ionscale.v1.IonscaleService.DisableServiceCollection:output_type -> ionscale.v1.DisableServiceCollectionResponse
-	58, // 58: ionscale.v1.IonscaleService.EnableSSH:output_type -> ionscale.v1.EnableSSHResponse
-	59, // 59: ionscale.v1.IonscaleService.DisableSSH:output_type -> ionscale.v1.DisableSSHResponse
-	60, // 60: ionscale.v1.IonscaleService.EnableMachineAuthorization:output_type -> ionscale.v1.EnableMachineAuthorizationResponse
-	61, // 61: ionscale.v1.IonscaleService.DisableMachineAuthorization:output_type -> ionscale.v1.DisableMachineAuthorizationResponse
-	62, // 62: ionscale.v1.IonscaleService.GetDNSConfig:output_type -> ionscale.v1.GetDNSConfigResponse
-	63, // 63: ionscale.v1.IonscaleService.SetDNSConfig:output_type -> ionscale.v1.SetDNSConfigResponse
-	64, // 64: ionscale.v1.IonscaleService.GetIAMPolicy:output_type -> ionscale.v1.GetIAMPolicyResponse
-	65, // 65: ionscale.v1.IonscaleService.SetIAMPolicy:output_type -> ionscale.v1.SetIAMPolicyResponse
-	66, // 66: ionscale.v1.IonscaleService.GetACLPolicy:output_type -> ionscale.v1.GetACLPolicyResponse
-	67, // 67: ionscale.v1.IonscaleService.SetACLPolicy:output_type -> ionscale.v1.SetACLPolicyResponse
-	68, // 68: ionscale.v1.IonscaleService.GetAuthKey:output_type -> ionscale.v1.GetAuthKeyResponse
-	69, // 69: ionscale.v1.IonscaleService.CreateAuthKey:output_type -> ionscale.v1.CreateAuthKeyResponse
-	70, // 70: ionscale.v1.IonscaleService.DeleteAuthKey:output_type -> ionscale.v1.DeleteAuthKeyResponse
-	71, // 71: ionscale.v1.IonscaleService.ListAuthKeys:output_type -> ionscale.v1.ListAuthKeysResponse
-	72, // 72: ionscale.v1.IonscaleService.ListUsers:output_type -> ionscale.v1.ListUsersResponse
-	73, // 73: ionscale.v1.IonscaleService.DeleteUser:output_type -> ionscale.v1.DeleteUserResponse
-	74, // 74: ionscale.v1.IonscaleService.GetMachine:output_type -> ionscale.v1.GetMachineResponse
-	75, // 75: ionscale.v1.IonscaleService.ListMachines:output_type -> ionscale.v1.ListMachinesResponse
-	76, // 76: ionscale.v1.IonscaleService.SetMachineName:output_type -> ionscale.v1.SetMachineNameResponse
-	77, // 77: ionscale.v1.IonscaleService.AuthorizeMachine:output_type -> ionscale.v1.AuthorizeMachineResponse
-	78, // 78: ionscale.v1.IonscaleService.ExpireMachine:output_type -> ionscale.v1.ExpireMachineResponse
-	79, // 79: ionscale.v1.IonscaleService.DeleteMachine:output_type -> ionscale.v1.DeleteMachineResponse
-	80, // 80: ionscale.v1.IonscaleService.SetMachineKeyExpiry:output_type -> ionscale.v1.SetMachineKeyExpiryResponse
-	81, // 81: ionscale.v1.IonscaleService.GetMachineRoutes:output_type -> ionscale.v1.GetMachineRoutesResponse
-	82, // 82: ionscale.v1.IonscaleService.EnableMachineRoutes:output_type -> ionscale.v1.EnableMachineRoutesResponse
-	83, // 83: ionscale.v1.IonscaleService.DisableMachineRoutes:output_type -> ionscale.v1.DisableMachineRoutesResponse
-	84, // 84: ionscale.v1.IonscaleService.EnableExitNode:output_type -> ionscale.v1.EnableExitNodeResponse
-	85, // 85: ionscale.v1.IonscaleService.DisableExitNode:output_type -> ionscale.v1.DisableExitNodeResponse
-	43, // [43:86] is the sub-list for method output_type
-	0,  // [0:43] is the sub-list for method input_type
+	29, // 29: ionscale.v1.IonscaleService.CreateApiKey:input_type -> ionscale.v1.CreateApiKeyRequest
+	30, // 30: ionscale.v1.IonscaleService.DeleteApiKey:input_type -> ionscale.v1.DeleteApiKeyRequest
+	31, // 31: ionscale.v1.IonscaleService.ListApiKeys:input_type -> ionscale.v1.ListApiKeysRequest
+	32, // 32: ionscale.v1.IonscaleService.ListUsers:input_type -> ionscale.v1.ListUsersRequest
+	33, // 33: ionscale.v1.IonscaleService.DeleteUser:input_type -> ionscale.v1.DeleteUserRequest
+	34, // 34: ionscale.v1.IonscaleService.GetMachine:input_type -> ionscale.v1.GetMachineRequest
+	35, // 35: ionscale.v1.IonscaleService.ListMachines:input_type -> ionscale.v1.ListMachinesRequest
+	36, // 36: ionscale.v1.IonscaleService.SetMachineName:input_type -> ionscale.v1.SetMachineNameRequest
+	37, // 37: ionscale.v1.IonscaleService.AuthorizeMachine:input_type -> ionscale.v1.AuthorizeMachineRequest
+	38, // 38: ionscale.v1.IonscaleService.ExpireMachine:input_type -> ionscale.v1.ExpireMachineRequest
+	39, // 39: ionscale.v1.IonscaleService.DeleteMachine:input_type -> ionscale.v1.DeleteMachineRequest
+	40, // 40: ionscale.v1.IonscaleService.SetMachineKeyExpiry:input_type -> ionscale.v1.SetMachineKeyExpiryRequest
+	41, // 41: ionscale.v1.IonscaleService.GetMachineRoutes:input_type -> ionscale.v1.GetMachineRoutesRequest
+	42, // 42: ionscale.v1.IonscaleService.EnableMachineRoutes:input_type -> ionscale.v1.EnableMachineRoutesRequest
+	43, // 43: ionscale.v1.IonscaleService.DisableMachineRoutes:input_type -> ionscale.v1.DisableMachineRoutesRequest
+	44, // 44: ionscale.v1.IonscaleService.EnableExitNode:input_type -> ionscale.v1.EnableExitNodeRequest
+	45, // 45: ionscale.v1.IonscaleService.DisableExitNode:input_type -> ionscale.v1.DisableExitNodeRequest
+	46, // 46: ionscale.v1.IonscaleService.GetVersion:output_type -> ionscale.v1.GetVersionResponse
+	47, // 47: ionscale.v1.IonscaleService.Authenticate:output_type -> ionscale.v1.AuthenticateResponse
+	48, // 48: ionscale.v1.IonscaleService.GetDefaultDERPMap:output_type -> ionscale.v1.GetDefaultDERPMapResponse
+	49, // 49: ionscale.v1.IonscaleService.CreateTailnet:output_type -> ionscale.v1.CreateTailnetResponse
+	50, // 50: ionscale.v1.IonscaleService.UpdateTailnet:output_type -> ionscale.v1.UpdateTailnetResponse
+	51, // 51: ionscale.v1.IonscaleService.GetTailnet:output_type -> ionscale.v1.GetTailnetResponse
+	52, // 52: ionscale.v1.IonscaleService.ListTailnets:output_type -> ionscale.v1.ListTailnetsResponse
+	53, // 53: ionscale.v1.IonscaleService.DeleteTailnet:output_type -> ionscale.v1.DeleteTailnetResponse
+	54, // 54: ionscale.v1.IonscaleService.GetDERPMap:output_type -> ionscale.v1.GetDERPMapResponse
+	55, // 55: ionscale.v1.IonscaleService.SetDERPMap:output_type -> ionscale.v1.SetDERPMapResponse
+	56, // 56: ionscale.v1.IonscaleService.ResetDERPMap:output_type -> ionscale.v1.ResetDERPMapResponse
+	57, // 57: ionscale.v1.IonscaleService.EnableFileSharing:output_type -> ionscale.v1.EnableFileSharingResponse
+	58, // 58: ionscale.v1.IonscaleService.DisableFileSharing:output_type -> ionscale.v1.DisableFileSharingResponse
+	59, // 59: ionscale.v1.IonscaleService.EnableServiceCollection:output_type -> ionscale.v1.EnableServiceCollectionResponse
+	60, // 60: ionscale.v1.IonscaleService.DisableServiceCollection:output_type -> ionscale.v1.DisableServiceCollectionResponse
+	61, // 61: ionscale.v1.IonscaleService.EnableSSH:output_type -> ionscale.v1.EnableSSHResponse
+	62, // 62: ionscale.v1.IonscaleService.DisableSSH:output_type -> ionscale.v1.DisableSSHResponse
+	63, // 63: ionscale.v1.IonscaleService.EnableMachineAuthorization:output_type -> ionscale.v1.EnableMachineAuthorizationResponse
+	64, // 64: ionscale.v1.IonscaleService.DisableMachineAuthorization:output_type -> ionscale.v1.DisableMachineAuthorizationResponse
+	65, // 65: ionscale.v1.IonscaleService.GetDNSConfig:output_type -> ionscale.v1.GetDNSConfigResponse
+	66, // 66: ionscale.v1.IonscaleService.SetDNSConfig:output_type -> ionscale.v1.SetDNSConfigResponse
+	67, // 67: ionscale.v1.IonscaleService.GetIAMPolicy:output_type -> ionscale.v1.GetIAMPolicyResponse
+	68, // 68: ionscale.v1.IonscaleService.SetIAMPolicy:output_type -> ionscale.v1.SetIAMPolicyResponse
+	69, // 69: ionscale.v1.IonscaleService.GetACLPolicy:output_type -> ionscale.v1.GetACLPolicyResponse
+	70, // 70: ionscale.v1.IonscaleService.SetACLPolicy:output_type -> ionscale.v1.SetACLPolicyResponse
+	71, // 71: ionscale.v1.IonscaleService.GetAuthKey:output_type -> ionscale.v1.GetAuthKeyResponse
+	72, // 72: ionscale.v1.IonscaleService.CreateAuthKey:output_type -> ionscale.v1.CreateAuthKeyResponse
+	73, // 73: ionscale.v1.IonscaleService.DeleteAuthKey:output_type -> ionscale.v1.DeleteAuthKeyResponse
+	74, // 74: ionscale.v1.IonscaleService.ListAuthKeys:output_type -> ionscale.v1.ListAuthKeysResponse
+	75, // 75: ionscale.v1.IonscaleService.CreateApiKey:output_type -> ionscale.v1.CreateApiKeyResponse
+	76, // 76: ionscale.v1.IonscaleService.DeleteApiKey:output_type -> ionscale.v1.DeleteApiKeyResponse
+	77, // 77: ionscale.v1.IonscaleService.ListApiKeys:output_type -> ionscale.v1.ListApiKeysResponse
+	78, // 78: ionscale.v1.IonscaleService.ListUsers:output_type -> ionscale.v1.ListUsersResponse
+	79, // 79: ionscale.v1.IonscaleService.DeleteUser:output_type -> ionscale.v1.DeleteUserResponse
+	80, // 80: ionscale.v1.IonscaleService.GetMachine:output_type -> ionscale.v1.GetMachineResponse
+	81, // 81: ionscale.v1.IonscaleService.ListMachines:output_type -> ionscale.v1.ListMachinesResponse
+	82, // 82: ionscale.v1.IonscaleService.SetMachineName:output_type -> ionscale.v1.SetMachineNameResponse
+	83, // 83: ionscale.v1.IonscaleService.AuthorizeMachine:output_type -> ionscale.v1.AuthorizeMachineResponse
+	84, // 84: ionscale.v1.IonscaleService.ExpireMachine:output_type -> ionscale.v1.ExpireMachineResponse
+	85, // 85: ionscale.v1.IonscaleService.DeleteMachine:output_type -> ionscale.v1.DeleteMachineResponse
+	86, // 86: ionscale.v1.IonscaleService.SetMachineKeyExpiry:output_type -> ionscale.v1.SetMachineKeyExpiryResponse
+	87, // 87: ionscale.v1.IonscaleService.GetMachineRoutes:output_type -> ionscale.v1.GetMachineRoutesResponse
+	88, // 88: ionscale.v1.IonscaleService.EnableMachineRoutes:output_type -> ionscale.v1.EnableMachineRoutesResponse
+	89, // 89: ionscale.v1.IonscaleService.DisableMachineRoutes:output_type -> ionscale.v1.DisableMachineRoutesResponse
+	90, // 90: ionscale.v1.IonscaleService.EnableExitNode:output_type -> ionscale.v1.EnableExitNodeResponse
+	91, // 91: ionscale.v1.IonscaleService.DisableExitNode:output_type -> ionscale.v1.DisableExitNodeResponse
+	46, // [46:92] is the sub-list for method output_type
+	0,  // [0:46] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -266,6 +281,7 @@ func file_ionscale_v1_ionscale_proto_init() {
 		return
 	}
 	file_ionscale_v1_acl_proto_init()
+	file_ionscale_v1_api_keys_proto_init()
 	file_ionscale_v1_auth_proto_init()
 	file_ionscale_v1_auth_keys_proto_init()
 	file_ionscale_v1_derp_proto_init()

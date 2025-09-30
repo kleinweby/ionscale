@@ -201,6 +201,18 @@ func Start(ctx context.Context, c *config.Config) error {
 		repository)
 
 	apiMux := webMux.Group("/api/v2")
+	apiMux.Use(middleware.BasicAuth(func(username string, password string, c echo.Context) (bool, error) {
+		ctx := c.Request().Context()
+
+		principal := handlers.ExchangeToken(ctx, serverKey.SystemAdminKey, repository, username)
+
+		if principal == nil {
+			return false, nil
+		}
+
+		c.Set("principal", principal)
+		return true, nil
+	}))
 	apiMux.GET("/tailnet/:tailnet/devices", apiHandlers.ListTailnetDevices)
 
 	webL, err := webListener(c)
