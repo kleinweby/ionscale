@@ -140,7 +140,7 @@ func (h *ApiHandlers) machineToApi(ctx context.Context, m *domain.Machine) tscli
 		NodeID:                    nodeId,
 		Authorized:                m.Authorized,
 		User:                      m.User.Name,
-		Tags:                      m.Tags,
+		Tags:                      domain.SanitizeTags(m.Tags),
 		KeyExpiryDisabled:         m.KeyExpiryDisabled,
 		BlocksIncomingConnections: m.HostInfo.ShieldsUp,
 		ClientVersion:             m.HostInfo.IPNVersion,
