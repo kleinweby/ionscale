@@ -3,12 +3,14 @@ package mapping
 import (
 	"context"
 	"github.com/jsiebens/ionscale/internal/core"
+	"github.com/jsiebens/ionscale/internal/config"
 	"github.com/jsiebens/ionscale/internal/domain"
 	"net/netip"
 	"sync"
 	"tailscale.com/tailcfg"
 	"tailscale.com/types/opt"
 	"time"
+	"fmt"
 )
 
 // MapResponse is a custom tailcfg.MapResponse
@@ -120,6 +122,7 @@ func (h *PollNetMapper) CreateMapResponse(ctx context.Context, delta bool) (*Map
 
 	controlTime := time.Now().UTC()
 	var mapResponse tailcfg.MapResponse
+	d := fmt.Sprintf("%s.%s", domain.SanitizeTailnetName(m.Tailnet.Name), config.MagicDNSSuffix())
 
 	if !delta {
 		mapResponse = tailcfg.MapResponse{
@@ -129,7 +132,7 @@ func (h *PollNetMapper) CreateMapResponse(ctx context.Context, delta bool) (*Map
 			PacketFilter:    filterRules,
 			SSHPolicy:       sshPolicy,
 			DERPMap:         &derpMap.DERPMap,
-			Domain:          domain.SanitizeTailnetName(m.Tailnet.Name),
+			Domain:          d,
 			Peers:           changedPeers,
 			UserProfiles:    users,
 			ControlTime:     &controlTime,
@@ -144,7 +147,7 @@ func (h *PollNetMapper) CreateMapResponse(ctx context.Context, delta bool) (*Map
 			DNSConfig:       ToDNSConfig(m, &m.Tailnet, &dnsConfig),
 			PacketFilter:    filterRules,
 			SSHPolicy:       sshPolicy,
-			Domain:          domain.SanitizeTailnetName(m.Tailnet.Name),
+			Domain:          d,
 			PeersChanged:    changedPeers,
 			PeersRemoved:    removedPeers,
 			UserProfiles:    users,
